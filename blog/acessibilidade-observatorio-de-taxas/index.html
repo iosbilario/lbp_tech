@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acessibilidade como prioridade no Observatório de Taxas, com nota e fonte</title>
+<meta name="description" content="O Observatório de Taxas foi auditado por fora em acessibilidade, segurança e dados abertos. A base com 9,95 no AccessMonitor, o painel próprio, Mozilla Observatory A+, SSL Labs A+, o B do SecurityHeaders, os 95% do Internet.nl, o asterisco do ASES e a subida da ODI de Bronze para Prata, cada nota com a fonte e a ressalva.">
+<link rel="canonical" href="https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/">
+<meta name="theme-color" content="#F5F7F8">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="LBP Tecnologia">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LBP Tecnologia">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Acessibilidade como prioridade no Observatório de Taxas, com nota e fonte">
+<meta property="og:description" content="Auditorias públicas de acessibilidade, segurança e dados abertos do Observatório de Taxas, nota por nota, com o que cada nota não conta.">
+<meta property="og:url" content="https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/">
+<meta property="og:image" content="https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/img/og-acessibilidade.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Painel de acessibilidade do Observatório de Taxas aberto sobre a página inicial, com perfis prontos e ajustes de texto e de cores.">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:author" content="LBP Tecnologia">
+<meta property="article:section" content="Acessibilidade e qualidade">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Acessibilidade como prioridade no Observatório de Taxas, com nota e fonte">
+<meta name="twitter:description" content="As auditorias públicas do Observatório de Taxas em acessibilidade, segurança e dados abertos, nota por nota, com as ressalvas.">
+<meta name="twitter:image" content="https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/img/og-acessibilidade.png">
+<meta name="twitter:image:alt" content="Painel de acessibilidade do Observatório de Taxas aberto sobre a página inicial, com perfis prontos e ajustes de texto e de cores.">
+
+<link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"%3E%3Crect width="96" height="96" rx="18" fill="%23122B3F"/%3E%3Cg transform="translate(13.5,13.5) scale(0.72)"%3E%3Cpath d="M18 10 h12 v56 h56 v12 H18 Z" fill="%23FFFFFF"/%3E%3Cpath d="M38 57 L52 48 L58 52 L72 22" fill="none" stroke="%23FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="72" cy="22" r="9" fill="%23E08A1E"/%3E%3C/g%3E%3C/svg%3E'>
+<link rel="manifest" href="../../manifest.webmanifest">
+
+<link rel="preload" href="../../fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+  /* ── Fontes reais (WOFF2 latin, self-host) ─────────── */
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url('../../fonts/archivo-700.woff2') format('woff2')}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:800;font-display:swap;src:url('../../fonts/archivo-800.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/plex-sans-400.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/plex-sans-500.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../../fonts/plex-sans-600.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/plex-mono-400.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/plex-mono-500.woff2') format('woff2')}
+
+  /* ── Fallbacks metric-matched (CLS zero na troca) ──── */
+  @font-face{font-family:'Archivo Fallback';src:local('Arial');size-adjust:111.84%;ascent-override:78.50%;descent-override:18.78%;line-gap-override:0%}
+  @font-face{font-family:'Plex Sans Fallback';src:local('Arial');size-adjust:101.69%;ascent-override:100.80%;descent-override:27.04%;line-gap-override:0%}
+  @font-face{font-family:'Plex Mono Fallback';src:local('Courier New');size-adjust:99.93%;ascent-override:102.57%;descent-override:27.52%;line-gap-override:0%}
+
+  :root{
+    --papel:#F5F7F8;
+    --nanquim:#122B3F;
+    --meridiano:#1B5FAB;
+    --sinal:#E08A1E;
+    --sinal-texto:#9A5E0B;
+    --grafite:#51636F;
+    --sutil:#5E7280;
+    --traco:#D9E2E8;
+    --branco:#FFFFFF;
+    --display:'Archivo','Archivo Fallback',Arial,sans-serif;
+    --corpo:'IBM Plex Sans','Plex Sans Fallback',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Plex Mono Fallback','Courier New',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:var(--corpo);color:var(--nanquim);background:var(--papel);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--meridiano)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--nanquim);outline-offset:2px;border-radius:2px}
+  .cartao-contato a:focus-visible{outline-color:var(--sinal)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  .pular{
+    position:absolute;left:12px;top:-60px;z-index:60;background:var(--nanquim);color:var(--branco);
+    padding:12px 18px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;
+    transition:top .15s ease;
+  }
+  .pular:focus{top:12px}
+
+  /* ── topo ─────────────────────────── */
+  header.topo{
+    position:sticky;top:0;z-index:20;background:rgba(245,247,248,.92);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--traco);
+  }
+  @media(max-width:860px){header.topo{backdrop-filter:none;background:rgba(245,247,248,.98)}}
+  .topo-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--nanquim)}
+  .marca svg{height:36px;width:auto;display:block}
+  .marca .nome{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.01em;line-height:1}
+  .marca .nome small{display:block;font-family:var(--corpo);font-weight:600;font-size:.62rem;letter-spacing:.28em;color:var(--meridiano)}
+  nav.principal{display:flex;align-items:center;gap:28px}
+  nav.principal a.link{font-size:.92rem;font-weight:500;color:var(--nanquim);text-decoration:none}
+  nav.principal a.link:hover{color:var(--meridiano)}
+  nav.principal a.btn-cheio{color:var(--branco)}
+  nav.principal a.btn-cheio:hover{color:var(--branco)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    font-family:var(--corpo);font-weight:600;font-size:.95rem;
+    padding:10px 22px;border-radius:6px;text-decoration:none;border:1.5px solid transparent;
+  }
+  .btn-cheio{background:var(--nanquim);color:var(--branco)}
+  .btn-cheio:hover{background:var(--meridiano)}
+  .btn-linha{border-color:var(--nanquim);color:var(--nanquim)}
+  .btn-linha:hover{border-color:var(--meridiano);color:var(--meridiano)}
+  @media(max-width:860px){nav.principal a.link{display:none}}
+
+  /* ── artigo ───────────────────────── */
+  .artigo-topo{padding:56px 0 40px;border-bottom:1px solid var(--traco)}
+  .migalhas{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--sutil);margin-bottom:22px}
+  .migalhas a{color:var(--sutil);text-decoration:none}
+  .migalhas a:hover{color:var(--meridiano)}
+  .migalhas span[aria-current]{color:var(--nanquim)}
+  .artigo-topo h1{
+    font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.05rem);
+    letter-spacing:-.02em;line-height:1.08;max-width:16em;
+  }
+  .subtitulo{margin-top:18px;font-size:1.12rem;color:var(--grafite);max-width:38em}
+  .assinatura{
+    margin-top:28px;padding-top:18px;border-top:1px solid var(--traco);
+    display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:.74rem;
+    letter-spacing:.04em;color:var(--sutil);
+  }
+  .assinatura b{color:var(--nanquim);font-weight:500}
+
+  .artigo-grid{display:grid;grid-template-columns:1fr 260px;gap:64px;align-items:start;padding:56px 0 88px}
+  @media(max-width:940px){.artigo-grid{grid-template-columns:1fr;gap:0}}
+
+  /* sumário lateral */
+  .sumario{position:sticky;top:96px;border-left:2px solid var(--traco);padding-left:20px}
+  @media(max-width:940px){
+    .sumario{position:static;border-left:none;border-top:1px solid var(--traco);border-bottom:1px solid var(--traco);
+      padding:24px 0;margin-bottom:40px}
+  }
+  .sumario p.rotulo{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--sutil);margin-bottom:14px}
+  .sumario ol{list-style:none;counter-reset:s}
+  .sumario li{counter-increment:s;margin-bottom:10px;font-size:.88rem;line-height:1.4}
+  .sumario li::before{content:counter(s,decimal-leading-zero) " ";font-family:var(--mono);font-size:.72rem;color:var(--sinal-texto)}
+  .sumario a{color:var(--grafite);text-decoration:none}
+  .sumario a:hover{color:var(--meridiano)}
+
+  /* corpo do texto */
+  .prosa{max-width:38em}
+  .prosa h2{
+    font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,2.8vw,1.9rem);
+    letter-spacing:-.01em;line-height:1.18;margin:56px 0 16px;scroll-margin-top:96px;
+  }
+  .prosa h2:first-child{margin-top:0}
+  .prosa h3{font-family:var(--display);font-weight:700;font-size:1.16rem;margin:32px 0 10px;scroll-margin-top:96px}
+  .prosa p{margin-bottom:18px}
+  .prosa p.destaque{font-size:1.1rem;color:var(--nanquim)}
+  .prosa ul,.prosa ol{margin:0 0 22px;padding-left:0;list-style:none}
+  .prosa li{position:relative;padding:9px 0 9px 26px;border-top:1px solid var(--traco);font-size:.98rem}
+  .prosa li:last-child{border-bottom:1px solid var(--traco)}
+  .prosa li::before{content:"";position:absolute;left:4px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--sinal)}
+  .prosa li b{font-weight:600}
+  .prosa strong{font-weight:600}
+  .prosa em{font-style:italic}
+  .prosa a{color:var(--meridiano)}
+  .prosa figure{margin:0 0 22px}
+  .prosa figcaption{font-family:var(--mono);font-size:.72rem;color:var(--sutil);margin-top:10px;line-height:1.6}
+
+  /* aviso de indicação */
+  .aviso{
+    border:1px solid var(--traco);border-left:3px solid var(--sinal);background:var(--branco);
+    border-radius:6px;padding:20px 22px;margin-bottom:36px;
+  }
+  .aviso p.rotulo{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--sinal-texto);margin-bottom:8px}
+  .aviso p{font-size:.93rem;color:var(--grafite);margin:0}
+
+  /* resumo executivo */
+  .resumo{
+    background:var(--nanquim);color:var(--branco);border-radius:10px;padding:30px 30px 26px;margin-bottom:40px;
+  }
+  .resumo p.rotulo{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:#9FC2E8;margin-bottom:16px}
+  .resumo ul{list-style:none;margin:0}
+  .resumo li{
+    position:relative;padding:11px 0 11px 22px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:.96rem;line-height:1.55;
+  }
+  .resumo li:first-of-type{border-top:none;padding-top:0}
+  .resumo li::before{content:"";position:absolute;left:2px;top:20px;width:7px;height:7px;border-radius:50%;background:var(--sinal)}
+  .resumo li:first-of-type::before{top:9px}
+  .resumo b{font-weight:600}
+  .resumo a{color:#9FC2E8}
+
+  /* tabela de números */
+  .tabela-borda{overflow-x:auto;margin:0 0 12px;border:1px solid var(--traco);border-radius:8px;background:var(--branco)}
+  table{border-collapse:collapse;width:100%;min-width:440px;font-size:.93rem}
+  caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--sutil);padding:14px 16px 0}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--traco);vertical-align:top}
+  thead th{
+    font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.08em;
+    color:var(--sutil);border-bottom:1px solid var(--traco);
+  }
+  tbody tr:last-child td{border-bottom:none}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.num b{color:var(--nanquim);font-weight:500}
+  .nota-tabela{font-family:var(--mono);font-size:.72rem;color:var(--sutil);line-height:1.7;margin-bottom:22px}
+
+  /* chamada para o link */
+  .chamada{
+    border:1px solid var(--traco);background:var(--branco);border-radius:10px;
+    padding:30px;margin:40px 0;
+  }
+  .chamada p.rotulo{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--sinal-texto);margin-bottom:10px}
+  .chamada h3{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.2;margin:0 0 12px}
+  .chamada p{color:var(--grafite);font-size:.97rem;margin-bottom:20px}
+  .chamada .codigo{
+    display:inline-block;font-family:var(--mono);font-size:.9rem;letter-spacing:.16em;
+    background:var(--papel);border:1px dashed var(--traco);border-radius:6px;padding:9px 14px;margin-left:12px;
+    color:var(--nanquim);
+  }
+  @media(max-width:520px){.chamada .codigo{display:block;margin:14px 0 0;text-align:center}}
+  .chamada .rodape{font-family:var(--mono);font-size:.72rem;color:var(--sutil);margin:18px 0 0;line-height:1.7}
+
+  /* faq */
+  .faq{border-top:1px solid var(--traco);margin-top:20px}
+  .faq-item{border-bottom:1px solid var(--traco)}
+  .faq-item summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:20px 0;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.3;color:var(--nanquim);
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary:hover{color:var(--meridiano)}
+  .faq-item .seta{
+    flex:0 0 auto;width:11px;height:11px;margin-right:4px;
+    border-right:2px solid var(--grafite);border-bottom:2px solid var(--grafite);
+    transform:rotate(45deg);transition:transform .2s ease;
+  }
+  .faq-item[open] .seta{transform:rotate(-135deg)}
+  .faq-item summary:hover .seta{border-color:var(--meridiano)}
+  @media (prefers-reduced-motion: reduce){.faq-item .seta{transition:none}}
+  .faq-item .resposta{padding:0 0 22px;max-width:60em}
+  .faq-item .resposta p{color:var(--grafite);font-size:.96rem;margin-bottom:12px}
+  .faq-item .resposta p:last-child{margin-bottom:0}
+
+  /* assinatura do autor */
+  .autor{
+    margin-top:56px;padding-top:32px;border-top:1px solid var(--traco);
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;
+  }
+  @media(max-width:560px){.autor{grid-template-columns:1fr}}
+  .autor .selo-autor{
+    width:56px;height:56px;border-radius:8px;background:var(--nanquim);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .autor .selo-autor svg{width:34px;height:34px;display:block}
+  .autor p.rotulo{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--sutil);margin-bottom:8px}
+  .autor h2{font-family:var(--display);font-weight:700;font-size:1.1rem;margin:0 0 8px}
+  .autor p{color:var(--grafite);font-size:.94rem;margin-bottom:10px}
+
+  /* contato */
+  .contato{padding:88px 0;border-top:1px solid var(--traco)}
+  .contato-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  @media(max-width:800px){.contato-grid{grid-template-columns:1fr}}
+  .contato h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.015em;line-height:1.1}
+  .contato p{margin:16px 0 28px;color:var(--grafite);max-width:32em}
+  .cartao-contato{background:var(--nanquim);color:var(--branco);border-radius:10px;padding:30px}
+  .cartao-contato .rotulo{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:#9FC2E8;margin-bottom:8px}
+  .cartao-contato .linha{margin-bottom:20px}
+  .cartao-contato .linha:last-child{margin-bottom:0}
+  .cartao-contato a{color:var(--branco);text-decoration:none;font-weight:600;font-size:1.05rem}
+  .cartao-contato a:hover{color:#9FC2E8}
+
+  footer{padding:28px 0 40px;border-top:1px solid var(--traco)}
+  .pe{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--grafite)}
+  .pe a{color:var(--grafite);text-decoration:none}
+  .pe a:hover{color:var(--meridiano)}
+  .pe .mono{font-family:var(--mono);font-size:.75rem}
+  .pe .legal{flex:0 0 100%;font-family:var(--mono);font-size:.72rem;color:var(--grafite);letter-spacing:.01em}
+
+  /* ── recursos visuais do artigo Refy ───────────────── */
+  .artigo-grid .prosa{max-width:none;min-width:0}
+  .prosa > p, .prosa > ul, .prosa > ol, .prosa > h2, .prosa > h3, .prosa > .aviso, .prosa > details, .prosa > pre.cod, .prosa > .nota-tabela{max-width:38em}
+  .prosa > .resumo{max-width:38em}
+  .larga{max-width:none}
+  .quadro{margin:0 0 30px}
+  .quadro .moldura{border:1px solid var(--traco);border-radius:10px;overflow:hidden;background:var(--branco);box-shadow:0 18px 40px -26px rgba(18,43,63,.45)}
+  .quadro .barra{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#EAF0F3;border-bottom:1px solid var(--traco)}
+  .quadro .barra i{width:10px;height:10px;border-radius:50%;background:#C5D2DA;display:block}
+  .quadro .barra span{margin-left:10px;font-family:var(--mono);font-size:.7rem;color:var(--sutil);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quadro img{display:block;width:100%;height:auto}
+  .quadro figcaption{font-family:var(--mono);font-size:.72rem;color:var(--sutil);margin-top:12px;line-height:1.6}
+  .quadro figcaption b{color:var(--nanquim);font-weight:500}
+  .par{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 30px}
+  @media(max-width:760px){.par{grid-template-columns:1fr}}
+  .par .quadro{margin:0}
+  .rotulo-par{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;padding:4px 9px;border-radius:4px;margin-bottom:10px}
+  .rotulo-par.antes{background:#E1ECE8;color:#1E5A47}
+  .rotulo-par.depois{background:#F7E1D6;color:#8F3216}
+  .tira{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 12px}
+  @media(max-width:700px){.tira{grid-template-columns:1fr}}
+  .tira .quadro{margin:0}
+  .tira .quadro .passo{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--sinal-texto);margin-bottom:8px;display:block}
+
+  /* números em destaque */
+  .placar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 34px}
+  @media(max-width:820px){.placar{grid-template-columns:repeat(2,1fr)}}
+  .placar div{background:var(--branco);border:1px solid var(--traco);border-radius:10px;padding:18px 18px 16px;position:relative;overflow:hidden}
+  .placar div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sinal)}
+  .placar b{display:block;font-family:var(--display);font-weight:800;font-size:2.15rem;letter-spacing:-.02em;line-height:1;color:var(--nanquim)}
+  .placar span{display:block;margin-top:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--sutil);line-height:1.5}
+
+  /* gráfico de barras em CSS */
+  .grafico{background:var(--branco);border:1px solid var(--traco);border-radius:10px;padding:22px 22px 16px;margin:0 0 12px}
+  .grafico h3{margin:0 0 4px!important;font-size:1.05rem!important}
+  .grafico .sub{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--sutil);margin-bottom:18px}
+  .linha-g{display:grid;grid-template-columns:118px 1fr 40px;gap:12px;align-items:center;margin-bottom:9px;font-size:.88rem}
+  .linha-g code{font-family:var(--mono);font-size:.78rem;color:var(--nanquim)}
+  .linha-g .trilho{height:14px;background:#EAF0F3;border-radius:3px;overflow:hidden}
+  .linha-g .trilho i{display:block;height:100%;background:var(--meridiano);border-radius:3px;width:0;animation:cresce 1s cubic-bezier(.2,.7,.2,1) forwards}
+  .linha-g .trilho i.sinal{background:var(--sinal)}
+  .linha-g .n{font-family:var(--mono);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
+  @keyframes cresce{from{width:0}to{width:var(--w)}}
+  @media(max-width:520px){.linha-g{grid-template-columns:96px 1fr 32px}}
+
+  /* linha do tempo */
+  .tempo{list-style:none;margin:0 0 30px!important;padding:0!important;position:relative}
+  .tempo::before{content:"";position:absolute;left:78px;top:8px;bottom:8px;width:2px;background:var(--traco)}
+  .tempo li{display:grid!important;grid-template-columns:70px 1fr;gap:26px;padding:10px 0!important;border:none!important;position:relative;font-size:.95rem}
+  .tempo li::before{content:""!important;position:absolute;left:73px!important;top:17px!important;width:12px!important;height:12px!important;border-radius:50%;background:var(--branco)!important;border:3px solid var(--meridiano)}
+  .tempo li.marco::before{border-color:var(--sinal)!important;background:var(--sinal)!important}
+  .tempo time{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--sutil);padding-top:6px;text-align:right;line-height:1.35}
+  .tempo li div{padding-left:14px}
+  .tempo li b{display:block;font-weight:600}
+  .tempo li span{color:var(--grafite);font-size:.9rem}
+
+  /* paleta */
+  .paletas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 12px}
+  @media(max-width:700px){.paletas{grid-template-columns:1fr}}
+  .paleta{border-radius:10px;padding:18px;border:1px solid var(--traco)}
+  .paleta.claro{background:#fbf7f2;color:#2b1912}
+  .paleta.escuro{background:#1d1714;color:#f3e8e0;border-color:#44352e}
+  .paleta p.t{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;margin-bottom:12px;opacity:.8}
+  .paleta .amostras{display:flex;gap:8px;margin-bottom:12px}
+  .paleta .amostras i{flex:1;height:46px;border-radius:6px;border:1px solid rgba(128,128,128,.28);display:block}
+  .paleta .leg{display:flex;gap:8px;font-family:var(--mono);font-size:.64rem;opacity:.85}
+  .paleta .leg span{flex:1}
+  .paleta .exemplo{font-family:'IBM Plex Serif',Georgia,serif;font-size:1.28rem;line-height:1.15;margin-top:14px}
+  .paleta.claro .exemplo em{color:#b9431d;font-style:normal}
+  .paleta.escuro .exemplo em{color:#ed7f58;font-style:normal}
+
+  pre.cod{max-width:none!important;background:var(--nanquim);color:#DCE7F0;border-radius:10px;padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:.78rem;line-height:1.7;margin:0 0 12px}
+  pre.cod .c{color:#8FA6B8}
+  pre.cod .k{color:#9FC2E8}
+  pre.cod .v{color:#F3B565}
+  .resumo code{background:rgba(255,255,255,.14);color:#fff}
+  :not(pre) > code{font-family:var(--mono);font-size:.85em;background:#E9EFF2;border-radius:4px;padding:1px 6px}
+
+  /* diagrama do fluxo */
+  .fluxo-svg{width:100%;height:auto;display:block;background:var(--branco);border:1px solid var(--traco);border-radius:10px}
+  .fluxo-svg text{font-family:'IBM Plex Mono','Plex Mono Fallback',monospace}
+
+  /* citação */
+  .destaque-q{border-left:3px solid var(--sinal);padding:6px 0 6px 22px;margin:0 0 26px;max-width:34em;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.3;letter-spacing:-.005em}
+  @media (prefers-reduced-motion: reduce){.linha-g .trilho i{animation:none;width:var(--w)}}
+
+  /* ── artigo Observatório ───────────────────────────── */
+  pre.cod .add{color:#8FD6A4;display:inline-block;width:100%}
+  pre.cod .del{color:#F0A29B;display:inline-block;width:100%}
+  pre.cod .ctx{color:#8FA6B8}
+  .quadro.escuro .moldura{background:#0E1210;border-color:#24302A}
+  .quadro.escuro .barra{background:#161B18;border-bottom-color:#24302A}
+  .quadro.escuro .barra i{background:#2C3833}
+  .quadro.escuro .barra span{color:#7C8B84}
+  .tabela-borda td code, .tabela-borda th code{white-space:nowrap}
+  .fontes{list-style:none;margin:0 0 22px!important;padding:0!important}
+  .fontes li{font-size:.9rem!important;padding:8px 0 8px 26px!important}
+  .fontes li::before{top:15px!important}
+  .nota-inline{font-family:var(--mono);font-size:.74rem;color:var(--sutil);line-height:1.7}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/#artigo",
+      "headline": "Acessibilidade como prioridade no Observatório de Taxas, com nota e fonte",
+      "alternativeHeadline": "As auditorias públicas do Observatório de Taxas",
+      "description": "Como o Observatório de Taxas foi auditado por fora em acessibilidade, segurança e dados abertos, com a nota e a ressalva de cada auditoria e de cada selo.",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/",
+      "mainEntityOfPage": {
+        "@id": "https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/"
+      },
+      "image": "https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/img/og-acessibilidade.png",
+      "wordCount": 3642,
+      "articleSection": "Acessibilidade e qualidade",
+      "keywords": "acessibilidade digital, WCAG 2.2, NBR 17225, SMPED, AccessMonitor, ASES eMAG, Mozilla Observatory, SSL Labs, SecurityHeaders, Internet.nl, Open Data Certificate, ODI, Observatório de Taxas",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://lbptecnologia.com.br/#organization",
+        "name": "LBP Tecnologia"
+      },
+      "contributor": {
+        "@type": "Person",
+        "name": "Leandro Borges Pereira",
+        "jobTitle": "Responsável técnico do Observatório de Taxas",
+        "worksFor": {
+          "@id": "https://lbptecnologia.com.br/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://lbptecnologia.com.br/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://lbptecnologia.com.br/blog/#blog"
+      },
+      "about": {
+        "@type": "WebSite",
+        "name": "Observatório de Taxas",
+        "url": "https://observatoriodetaxas.tec.br/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://lbptecnologia.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://lbptecnologia.com.br/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Acessibilidade no Observatório de Taxas"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lbptecnologia.com.br/blog/acessibilidade-observatorio-de-taxas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O Observatório é acessível para quem não usa o painel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. A base do site já é acessível por construção, com HTML semântico, navegação completa por teclado, foco visível, contraste medido nos dois temas e texto alternativo em todas as imagens. O diagnóstico do AccessMonitor deu média 9,95 em 20 páginas antes do painel existir. O painel é uma camada de conforto por cima dessa base, e quem nunca abrir o painel não carrega nada dele."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O selo de acessibilidade da Prefeitura de São Paulo já foi concedido?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O pedido do Selo de Acessibilidade Digital foi protocolado junto à SMPED em 19 de dezembro de 2026, o recebimento foi confirmado em 22 de dezembro e o processo está na primeira análise, aguardando o Parecer Técnico. No site do Observatório o selo aparece marcado como em análise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que o SecurityHeaders dá B se o site tem política de segurança de conteúdo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque o Observatório entrega a política de segurança de conteúdo e a política de referência por meta tags no HTML, e o SecurityHeaders só conta o que chega como cabeçalho na resposta do servidor. O Mozilla Observatory reconhece a entrega por meta tag e aprova os dois itens. A nota B fica publicada com essa explicação na página de selos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que falta para o Open Data Certificate chegar ao nível Ouro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Documentação de direitos e de fontes legível por máquina, marcação de domínio público, backup fora do site declarado, identificadores persistentes para os dados, um fórum de discussão e a documentação dos problemas de qualidade. O questionário tem 43 perguntas e o placar público mostra o que falta em cada nível."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap topo-inner">
+    <a class="marca" href="../../" aria-label="LBP Tecnologia — início">
+      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+        <path d="M18 10 h12 v56 h56 v12 H18 Z" fill="#122B3F"/>
+        <path d="M38 57 L52 48 L58 52 L72 22" fill="none" stroke="#122B3F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="72" cy="22" r="9" fill="#E08A1E"/>
+      </svg>
+      <span class="nome">LBP<small>TECNOLOGIA</small></span>
+    </a>
+    <nav class="principal" aria-label="Navegação principal">
+      <a class="link" href="../../#servicos">Serviços</a>
+      <a class="link" href="../../#produtos">Produtos</a>
+      <a class="link" href="../">Blog</a>
+      <a class="btn btn-cheio" href="../../#contato">Fale com a LBP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <div class="artigo-topo">
+    <div class="wrap">
+      <nav class="migalhas" aria-label="Trilha de navegação">
+        <a href="../../">Início</a> · <a href="../">Blog</a> · <span aria-current="page">Acessibilidade no Observatório de Taxas</span>
+      </nav>
+      <h1>Acessibilidade como prioridade no Observatório de Taxas, com nota e fonte</h1>
+      <p class="subtitulo">Como o site foi auditado por fora em acessibilidade, segurança e dados abertos, o que cada auditoria mede, a nota que saiu e o que cada nota não conta.</p>
+      <p class="assinatura">
+        <span>POR <b>LBP TECNOLOGIA</b></span>
+        <span>RESPONSÁVEL TÉCNICO <b>LEANDRO BORGES PEREIRA</b></span>
+        <span><time datetime="2026-12-23">23 DE DEZEMBRO DE 2026</time></span>
+        <span>LEITURA ~14 MIN</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap artigo-grid">
+
+    <article class="prosa">
+
+      <div class="aviso">
+        <p class="rotulo">TRANSPARÊNCIA</p>
+        <p>
+          O Observatório de Taxas é um projeto da própria LBP Tecnologia, que publica este blog. Um dos selos
+          citados, o do Carimbo, é de uma ferramenta da mesma casa, e isso está declarado no texto e na página de
+          selos do Observatório. As notas foram conferidas em 22 e 23 de dezembro de 2026 nos relatórios públicos
+          de cada serviço. Nota que estava em análise aparece como em análise, e nenhuma nota foi arredondada
+          para cima.
+        </p>
+      </div>
+
+      <div class="resumo">
+        <p class="rotulo">RESUMO EM 5 LINHAS</p>
+        <ul>
+          <li>A base do site já era acessível por construção, com diagnóstico de <b>9,95 de média</b> no AccessMonitor em 20 páginas, antes de qualquer painel.</li>
+          <li>Em vez de assinar uma ferramenta de acessibilidade, a LBP <b>construiu o próprio painel</b>, em quatro fases em um dia, sem custo recorrente e sem rastreio de quem usa.</li>
+          <li>Nos cabeçalhos de segurança, o site saiu de <b>C para A+</b> no Mozilla Observatory e de <b>A para A+</b> no SSL Labs, com regras no Cloudflare e sem mexer no código.</li>
+          <li>O conjunto de dados subiu de <b>Bronze para Prata</b> no Open Data Certificate da ODI em um dia, com quatro respostas que faltavam no questionário.</li>
+          <li>Cada nota é publicada <b>com a ressalva do lado</b>. O B do SecurityHeaders, os 1.600 erros do ASES e o selo da SMPED ainda em análise estão todos neste texto.</li>
+        </ul>
+      </div>
+
+      <div class="placar" role="list" aria-label="Notas do Observatório de Taxas em 23/12/2026">
+        <div role="listitem"><b>A+</b><span>MOZILLA OBSERVATORY<br>105 DE 100</span></div>
+        <div role="listitem"><b>A+</b><span>SSL LABS<br>NOS 4 ENDEREÇOS</span></div>
+        <div role="listitem"><b>Prata</b><span>OPEN DATA CERTIFICATE<br>ODI, EM 23/12/2026</span></div>
+        <div role="listitem"><b>9,95</b><span>ACCESSMONITOR<br>MÉDIA EM 20 PÁGINAS</span></div>
+      </div>
+
+      <p>
+        O Observatório de Taxas publica indicadores econômicos brasileiros com uma regra simples, que é a de que
+        todo número sai com a fonte do lado para qualquer pessoa conferir. Em dezembro de 2026 a gente aplicou a
+        mesma regra na acessibilidade e na segurança do site. Em vez de declarar que o site é acessível, a gente
+        submeteu o site às auditorias públicas que existem para isso e publicou o resultado de cada uma, com a
+        nota, a data da medição e o que a nota não conta. Este artigo é o detalhamento desse processo, auditoria
+        por auditoria e selo por selo.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>observatoriodetaxas.tec.br/selos</span></div>
+    <img src="img/selos-pagina.png" alt="Página de selos do Observatório de Taxas com o selo do Carimbo em 86,9 de 100 e o Open Data Certificate em nível Prata." width="935" height="1210" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>Página /selos/ do Observatório, capturada em 23/12/2026.</b> É lá que cada nota mora, com a data da medição e o link para conferir. Nota que piorar entra na página também.</figcaption>
+</figure>
+
+      <h2 id="base">1. A base vem antes do painel</h2>
+
+      <p>
+        O ponto de partida é que o site já era acessível sem ferramenta nenhuma por cima. A estrutura de cada
+        página usa os marcos certos de HTML (cabeçalho, navegação, conteúdo principal e rodapé), um link no topo
+        pula direto para o conteúdo, dá para fazer tudo com o teclado com o foco sempre visível e o contraste de
+        texto e de bordas é medido par a par nos temas claro e escuro e entra na suíte de testes do projeto.
+        Nenhuma imagem fica sem texto alternativo, toda tabela tem nome, todo gráfico vem acompanhado da tabela
+        com os mesmos dados e campo de formulário tem rótulo. A cor nunca é o único sinal de alta ou de queda.
+      </p>
+
+      <p>
+        Quem mediu essa base por fora foi o AccessMonitor, avaliador que segue as diretrizes WCAG. O diagnóstico
+        cobriu 20 páginas e deu média 9,95. Foi com esse diagnóstico que a gente protocolou o pedido do Selo de
+        Acessibilidade Digital da Prefeitura de São Paulo, pela SMPED, em 19 de dezembro de 2026, com sete anexos.
+      </p>
+
+      <p>
+        Sobre esse selo, o registro honesto é o seguinte. A equipe da SMPED confirmou o recebimento em 22 de
+        dezembro e explicou as etapas, que são a primeira análise, o Parecer Técnico, os ajustes do requerente
+        quando houver, uma nova análise, a aprovação da comissão e só então a emissão do selo. Nenhum documento
+        ou ajuste foi pedido até aqui e nenhum prazo está correndo. O selo não foi concedido, e onde ele aparece
+        no Observatório ele aparece marcado como em análise. Selo em análise não é selo, e tratar os dois como a
+        mesma coisa é o tipo de arredondamento que este projeto não faz com número nenhum.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>observatoriodetaxas.tec.br/acessibilidade</span></div>
+    <img src="img/acessibilidade-pagina.png" alt="Página de acessibilidade do Observatório de Taxas, com a seção Acessível por construção, sem painel." width="935" height="1210" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>Página /acessibilidade/, capturada em 23/12/2026.</b> A página declara o padrão buscado (WCAG 2.2 AA e a norma brasileira ABNT NBR 17225) como autoavaliação, e declara também as limitações abertas do painel.</figcaption>
+</figure>
+
+      <h2 id="painel">2. O painel que a gente construiu em vez de alugar</h2>
+
+      <p>
+        Com a base pronta, faltava a camada de conforto que as ferramentas de mercado vendem por assinatura, com
+        ajustes de fonte, de contraste e de leitura para quem precisa deles na hora. A gente comparou o custo de
+        contratar uma dessas ferramentas e preferiu construir a nossa, dentro de casa e sem custo recorrente.
+        O painel entrou no ar em 21 de dezembro de 2026, em quatro fases no mesmo dia, e vale para as 970 páginas
+        do site em português e em inglês.
+      </p>
+
+      <p>
+        A primeira fase foi o botão flutuante e a infraestrutura do painel. A segunda trouxe os ajustes de texto
+        (tamanho, espaçamento entre letras e palavras, altura das linhas e a fonte OpenDyslexic, servida do
+        próprio site), os ajustes de cor (contraste alto, escala de cinza, saturação reduzida e inversão) e
+        quatro perfis prontos, para baixa visão, daltonismo, TDAH e leitura confortável. A terceira fase trouxe o
+        modo de leitura, a leitura da página em voz alta pela voz do navegador, o cursor grande com guia de
+        leitura, o zoom só do conteúdo e o foco reforçado. A quarta trouxe o botão de Libras com o VLibras
+        oficial, o falar e preencher nos campos das calculadoras, um teclado virtual próprio e uma navegação por
+        face ainda experimental.
+      </p>
+
+      <p>
+        Três decisões de desenho merecem registro. O VLibras só carrega quando a pessoa clica, então quem não usa
+        Libras não paga o peso dele. A navegação por face usa modelos de visão computacional servidos do próprio
+        site (cerca de 13 MB entre o código e o modelo, com a licença Apache 2.0 publicada junto), pede
+        consentimento em três passos, nunca liga sozinha e processa a câmera no aparelho de quem visita, sem
+        nada sair do navegador. E as preferências do painel ficam salvas no aparelho de quem usa, sem conta e
+        sem rastreio nosso. Quem nunca tocar nos botões não carrega nada disso e o site continua o mesmo.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>observatoriodetaxas.tec.br</span></div>
+    <img src="img/painel-acessibilidade.png" alt="Painel de acessibilidade do Observatório de Taxas aberto sobre a página inicial, com os perfis prontos, os ajustes de texto, de cores e a leitura em voz alta." width="935" height="1210" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>O painel aberto sobre a home, capturado em 23/12/2026.</b> Perfis prontos, texto, cores e leitura e navegação. No canto inferior dá para ver os dois botões flutuantes, o de Libras e o do painel.</figcaption>
+</figure>
+
+      <h2 id="observatory">3. Mozilla Observatory, de C para A+</h2>
+
+      <p>
+        O Observatory, da Mozilla, avalia os cabeçalhos de segurança que o site entrega na resposta. Na primeira
+        medição, em 22 de dezembro, a nota foi C, com 50 pontos de 100, e um scan de 13 de dezembro já tinha dado
+        a mesma nota. Dos 12 testes, 8 passavam e 4 reprovavam, todos por cabeçalho ausente. O HSTS, que obriga
+        o navegador a usar sempre a conexão segura, custava 20 pontos. A proteção contra embutir o site em iframe
+        de terceiros custava outros 20. A proteção contra adivinhação de tipo de arquivo custava 5, e a integridade
+        de recursos externos, mais 5. A política de segurança de conteúdo já existia e a política de referência
+        restritiva rendeu um bônus de 5 pontos.
+      </p>
+
+      <p>
+        Como o site fica atrás do Cloudflare, os cabeçalhos foram ligados em duas regras de cabeçalho de resposta
+        do próprio Cloudflare, no plano gratuito e sem mexer no código do site. A primeira regra, global, liga o
+        HSTS por um ano com os subdomínios incluídos, a proteção de tipo de arquivo e a política de permissões
+        (câmera e microfone liberados só para o próprio site, porque o painel de acessibilidade usa os dois, e
+        geolocalização e pagamento desligados). A segunda regra liga a proteção contra iframe de terceiros só
+        fora das páginas de embed. Esse cuidado era obrigatório, porque são justamente as páginas de embed que
+        os parceiros do Observatório embutem nos sites deles, e uma regra global quebraria os embeds para
+        consertar um relatório.
+      </p>
+
+      <p>
+        Na remedida da mesma noite, a nota foi A+, com 105 pontos e 11 de 12 testes aprovados. O teste que segue
+        sem ponto cheio é o da política de segurança de conteúdo, que o Observatory aceita mas cobra por ainda
+        permitir estilo inline, uma escolha registrada e acompanhada.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>observatory.mozilla.org</span></div>
+    <img src="img/observatory.png" alt="Relatório do Mozilla Observatory para observatoriodetaxas.tec.br com nota A+, 105 de 100 e 11 de 12 testes aprovados." width="935" height="1210" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>Relatório do Mozilla Observatory, capturado em 23/12/2026.</b> A+ com 105 de 100. Na tabela, o HSTS que custava 20 pontos aparece aprovado, e a política de referência segue rendendo o bônus de 5.</figcaption>
+</figure>
+
+      <h2 id="ssllabs">4. SSL Labs, de A para A+</h2>
+
+      <p>
+        O SSL Labs, da Qualys, avalia a configuração do HTTPS. O domínio resolve para quatro endereços do
+        Cloudflare, dois IPv4 e dois IPv6, e cada um é avaliado separadamente. Na primeira medição, os quatro
+        tiraram A. Os protocolos já eram só TLS 1.2 e 1.3, com sigilo direto total, o certificado é da Google
+        Trust Services com chave RSA de 2048 bits e validade até 17 de março de 2027, e nenhuma vulnerabilidade
+        conhecida foi encontrada (BEAST, POODLE, Heartbleed, FREAK e Logjam, todas negativas). O que separava o A
+        do A+ era o mesmo HSTS que faltava no Observatory, com o OCSP stapling desligado como segundo ponto
+        fraco.
+      </p>
+
+      <p>
+        Com o HSTS ligado pela regra do Cloudflare, a remedida de 23 de dezembro deu A+ nos quatro endereços,
+        com o cabeçalho presente nos quatro. É um caso em que duas auditorias independentes apontavam o mesmo
+        furo, e a correção foi uma só.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>ssllabs.com/ssltest</span></div>
+    <img src="img/ssllabs.png" alt="Relatório do SSL Labs para observatoriodetaxas.tec.br com nota A+ nos quatro servidores avaliados." width="935" height="640" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>Relatório do SSL Labs, capturado em 23/12/2026.</b> A+ nos quatro servidores, dois IPv6 e dois IPv4.</figcaption>
+</figure>
+
+      <h2 id="securityheaders">5. SecurityHeaders, um B com a explicação do lado</h2>
+
+      <p>
+        O SecurityHeaders avalia praticamente os mesmos cabeçalhos por outro caminho e deu nota B, confirmada em
+        nova leitura em 23 de dezembro. O relatório mostra presentes o HSTS, a proteção contra iframe, a proteção
+        de tipo de arquivo e a política de permissões, e mostra ausentes justamente os dois itens que o
+        Observatory aprova, a política de segurança de conteúdo e a política de referência.
+      </p>
+
+      <p>
+        A diferença é o caminho de entrega. O Observatório entrega esses dois itens por meta tags no HTML das
+        páginas, e o SecurityHeaders só conta o que vem como cabeçalho na resposta do servidor. A proteção
+        existe, pode ser conferida no código de qualquer página e o Observatory a reconhece, mas a nota deste
+        serviço fica em B enquanto a entrega for por meta tag. A gente publica o B com essa explicação, porque
+        esconder a nota menor seria escolher qual auditoria mostrar, e aí a página de selos viraria vitrine em
+        vez de registro.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>securityheaders.com</span></div>
+    <img src="img/securityheaders.png" alt="Resumo do relatório do SecurityHeaders para observatoriodetaxas.tec.br com nota B." width="890" height="350" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>Resumo do SecurityHeaders, capturado em 23/12/2026.</b> Nota B, com a explicação no texto acima.</figcaption>
+</figure>
+
+      <h2 id="internetnl">6. Internet.nl, 95 por cento</h2>
+
+      <p>
+        O Internet.nl, mantido pela comunidade de internet da Holanda com apoio do governo holandês, testa se o
+        site usa os padrões modernos da rede. O resultado da medição de 23 de dezembro foi 95 por cento. IPv6,
+        DNSSEC e RPKI foram aprovados. O item reprovado é a conexão HTTPS, nas suítes de cifra, na ordem das
+        suítes e na função de resumo da troca de chaves, e há uma recomendação sobre opções de segurança.
+      </p>
+
+      <p>
+        Esses itens moram na configuração da borda do Cloudflare e não no código do site, o que limita o que a
+        gente corrige daqui. O relatório completo é público, com link permanente, e é ele que a pílula do rodapé
+        abre. A nota fica publicada com o item reprovado nomeado, que é como a gente gostaria que todo relatório
+        fosse citado.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>internet.nl</span></div>
+    <img src="img/internet-nl.png" alt="Vereditos do teste do Internet.nl para observatoriodetaxas.tec.br, com IPv6, DNSSEC e RPKI aprovados e o HTTPS reprovado." width="895" height="250" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>Vereditos do Internet.nl, medição de 23/12/2026.</b> Três aprovações, uma reprovação no HTTPS e uma recomendação. O relatório completo, com a nota de 95 por cento, está no link permanente citado nas fontes.</figcaption>
+</figure>
+
+      <h2 id="ases">7. ASES e eMAG, 82,77 por cento com um asterisco grande</h2>
+
+      <p>
+        O ASES é o avaliador de acessibilidade do governo federal brasileiro, baseado no eMAG, o modelo de
+        acessibilidade em governo eletrônico. Ele avaliou três páginas em 22 de dezembro. A home tirou 82,77 por
+        cento, a página de notícias 80,52 e a página de acessibilidade 77,99. O relatório da home aponta 1.631
+        erros, e é aqui que o detalhe muda a leitura da nota.
+      </p>
+
+      <p>
+        Quase todos esses erros vêm de um item só, o que cobra respeito aos padrões web de CSS por um validador
+        antigo do W3C. Só no arquivo de tokens de desenho do site são 1.430 ocorrências. O que o validador marca
+        como erro são as propriedades customizadas de CSS, aquelas que guardam as cores e as medidas do desenho
+        em variáveis e que são CSS válido, parte da base de qualquer folha de estilos moderna. É um falso
+        positivo contado por ocorrência, e não 1.400 problemas diferentes. No item de HTML do mesmo relatório, o
+        número de erros é zero.
+      </p>
+
+      <p>
+        Os problemas reais que o ASES encontrou são poucos e a gente conhece um por um. São de 5 a 6 itens de
+        semântica de HTML por página, um nível de cabeçalho, de 4 a 5 descrições de links e um texto alternativo
+        de imagem por página. Existe ainda um ganho legítimo esperando na fila, que é recortar a folha de tokens
+        por página, porque hoje ela tem 54 KB e cerca de 93 por cento dela não é usado em uma página típica. Isso
+        melhoraria a nota pelo motivo certo e ainda deixaria o site mais leve. O que a gente não vai fazer é
+        reescrever a base de CSS para agradar um validador antigo, porque isso pioraria o site de verdade para
+        melhorar um relatório no papel.
+      </p>
+
+      <p>
+        Um detalhe prático fecha a história do ASES. Os links de resultado dele são presos à sessão de quem
+        avaliou, então para qualquer outra pessoa eles abrem o formulário de avaliação em vez do relatório. A
+        gente conferiu isso na prática em 22 de dezembro. Por isso a pílula do ASES no Observatório abre o
+        avaliador, com a nota e a data no texto, em vez de fingir um relatório público que não existe.
+      </p>
+
+      <h2 id="odi">8. Open Data Certificate, de Bronze para Prata em um dia</h2>
+
+      <p>
+        A Open Data Institute, do Reino Unido, certifica conjuntos de dados abertos. O certificado avalia a
+        publicação dos dados em quatro frentes, a legal, a prática, a técnica e a social, por um questionário de
+        43 perguntas. O conjunto de dados do Observatório, que são as séries do SGS do Banco Central republicadas
+        sob a licença ODbL, foi certificado em nível Bronze em 22 de dezembro de 2026, com o nível completo no
+        placar público (Bronze 28 de 28, Prata 18 de 22, Ouro 9 de 23 e Platina 1 de 9).
+      </p>
+
+      <p>
+        No dia seguinte a gente mapeou o questionário pergunta por pergunta e descobriu que só quatro respostas
+        separavam o conjunto do nível Prata, e as quatro estavam simplesmente sem resposta. Eram a frequência
+        com que os dados ganham uma release nova, o atraso entre criar e publicar, o horizonte de tempo em que os
+        dados vão continuar disponíveis e o endereço de contato para perguntas sobre privacidade. As respostas
+        verdadeiras eram até melhores que o mínimo do nível. Os dados são republicados a cada hora e versionados
+        no Git, então a frequência declarada foi semanal com folga e o atraso, mínimo ou nenhum. O contato de
+        privacidade já existia na página de privacidade do site, que traz o texto da LGPD e o e-mail, sem precisar
+        mudar nada no site. E o horizonte foi declarado como plano de médio prazo, por volta de dois anos, que é
+        um compromisso público e foi assumido como tal.
+      </p>
+
+      <p>
+        A subida levou o dia inteiro por um motivo que também merece registro. Nas primeiras tentativas, o site
+        da ODI aceitava as respostas na tela e mostrava o nível Prata na barra lateral, mas ao recarregar o
+        formulário tudo voltava ao Bronze, sem persistir a edição. A retentativa da noite de 23 de dezembro
+        salvou, a persistência foi verificada recarregando o formulário e a página pública, e o certificado
+        fechou em Prata com Bronze 40 de 40 e Prata 30 de 30 no placar do questionário.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>certificates.theodi.org</span></div>
+    <img src="img/odi-certificado.png" alt="Página pública do Open Data Certificate do Observatório de Taxas com o nível Silver, de 23 de dezembro de 2026." width="935" height="1210" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>O certificado na página pública da ODI, capturado em 23/12/2026.</b> Nível Silver para o conjunto Observatório de Taxas, indicadores econômicos brasileiros, sob a licença ODbL.</figcaption>
+</figure>
+
+      <p>
+        O que falta para o Ouro também está mapeado e é trabalho de verdade. Documentação de direitos e de
+        fontes legível por máquina, marcação de domínio público, backup fora do site declarado, identificadores
+        persistentes, um fórum de discussão e a documentação dos problemas de qualidade. Para a Platina entram
+        ainda o processo de controle de qualidade documentado, a proveniência legível por máquina e as instruções
+        de verificação de integridade. Quando esse trabalho for feito, o certificado mostra, e quando não for, o
+        placar mostra também.
+      </p>
+
+      <h2 id="carimbo">9. Carimbo, 86,9 com a origem declarada</h2>
+
+      <p>
+        O rodapé do Observatório mostra ainda o selo do Carimbo, com nota 86,9 de 100 e selo ativo até 22 de
+        janeiro de 2027. O Carimbo audita 31 verificações técnicas do site e publica um recibo que qualquer
+        pessoa pode abrir. Ele também é uma ferramenta da própria LBP Tecnologia, a mesma casa do Observatório, e
+        a página de selos diz isso com todas as letras. Selo da casa sobre a casa vale como registro de auditoria
+        com recibo público, não como endosso de terceiro, e é assim que ele aparece, inclusive neste artigo, que
+        é publicado pela mesma casa.
+      </p>
+
+      <h2 id="conferir">10. Onde conferir tudo</h2>
+
+      <p>
+        Cada nota citada aqui tem data, link público quando o serviço permite um e a explicação do que a nota não
+        conta. Tudo está reunido e mantido na página de selos do Observatório, em
+        <a href="https://observatoriodetaxas.tec.br/selos/" target="_blank" rel="noopener">observatoriodetaxas.tec.br/selos<span class="vh"> (abre em nova aba)</span></a>,
+        e o rodapé de todas as páginas mostra o resumo, com o selo do Carimbo, o distintivo da ODI e uma pílula
+        para cada auditoria. Se uma nota mudar, a página muda junto, inclusive para baixo.
+      </p>
+
+      <figure class="quadro">
+  <div class="moldura">
+    <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>observatoriodetaxas.tec.br</span></div>
+    <img src="img/rodape-selos.png" alt="Bloco de selos do rodapé do Observatório de Taxas, com o Carimbo em 86,9, o distintivo da ODI e as pílulas do Mozilla Observatory A+ 105, SSL Labs A+, SecurityHeaders B, Internet.nl 95 por cento e ASES eMAG 82,8 por cento." width="935" height="260" loading="lazy" decoding="async">
+  </div>
+  <figcaption><b>O bloco de selos no rodapé da home, capturado em 23/12/2026.</b> Cada pílula abre o relatório público da auditoria correspondente, e a do ASES abre o avaliador, pelo motivo explicado na seção 7.</figcaption>
+</figure>
+
+      <p>
+        A regra que a gente usa nos indicadores vale para o resto. Número sem fonte é opinião, e selo sem o
+        relatório do lado é enfeite. Acessibilidade tratada como prioridade não é a frase neste artigo. É a base
+        acessível antes do painel, o painel construído em vez de alugado e cada auditoria publicada com o
+        asterisco que ela merece.
+      </p>
+
+      <h2 id="fontes">Fontes e referências</h2>
+
+      <ul class="fontes">
+        <li>Página de selos do Observatório: <a href="https://observatoriodetaxas.tec.br/selos/" target="_blank" rel="noopener">observatoriodetaxas.tec.br/selos<span class="vh"> (abre em nova aba)</span></a>, conferida em 23/12/2026.</li>
+        <li>Open Data Certificate: <a href="https://certificates.theodi.org/datasets/6b2b1fc79aa035664440d474/certificates/6b2b1fd39aa035664440d475" target="_blank" rel="noopener">certificado público na ODI<span class="vh"> (abre em nova aba)</span></a>, nível Prata emitido em 23/12/2026.</li>
+        <li>Mozilla Observatory: <a href="https://observatory.mozilla.org/analyze/observatoriodetaxas.tec.br" target="_blank" rel="noopener">relatório do domínio<span class="vh"> (abre em nova aba)</span></a>, A+ com 105 pontos no scan de 22/12/2026.</li>
+        <li>SSL Labs: <a href="https://www.ssllabs.com/ssltest/analyze.html?d=observatoriodetaxas.tec.br" target="_blank" rel="noopener">relatório do domínio<span class="vh"> (abre em nova aba)</span></a>, A+ nos quatro endereços na remedida de 23/12/2026.</li>
+        <li>SecurityHeaders: <a href="https://securityheaders.com/?q=observatoriodetaxas.tec.br&amp;followRedirects=on" target="_blank" rel="noopener">relatório do domínio<span class="vh"> (abre em nova aba)</span></a>, nota B conferida em 23/12/2026.</li>
+        <li>Internet.nl: <a href="https://internet.nl/site/observatoriodetaxas.tec.br/4522995/" target="_blank" rel="noopener">relatório com link permanente<span class="vh"> (abre em nova aba)</span></a>, 95 por cento na medição de 23/12/2026.</li>
+        <li>ASES, avaliador do governo federal baseado no eMAG: <a href="https://asesweb.governoeletronico.gov.br/" target="_blank" rel="noopener">asesweb.governoeletronico.gov.br<span class="vh"> (abre em nova aba)</span></a>. Os relatórios são presos à sessão de quem avalia, por isso o link é o do avaliador.</li>
+        <li>Selo de Acessibilidade Digital da SMPED: pedido protocolado em 19/12/2026 e recebimento confirmado em 22/12/2026, em análise. Página de acessibilidade do Observatório: <a href="https://observatoriodetaxas.tec.br/acessibilidade/" target="_blank" rel="noopener">observatoriodetaxas.tec.br/acessibilidade<span class="vh"> (abre em nova aba)</span></a>.</li>
+        <li>Repositório do projeto: <a href="https://github.com/iosbilario/observatorio-taxas" target="_blank" rel="noopener">github.com/iosbilario/observatorio-taxas<span class="vh"> (abre em nova aba)</span></a>.</li>
+      </ul>
+
+      <h2 id="perguntas">Perguntas frequentes</h2>
+
+      <div class="faq">
+        <details class="faq-item">
+          <summary>O Observatório é acessível para quem não usa o painel?<span class="seta" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Sim. A base do site já é acessível por construção, com HTML semântico, navegação completa por teclado, foco visível, contraste medido nos dois temas e texto alternativo em todas as imagens. O diagnóstico do AccessMonitor deu média 9,95 em 20 páginas antes do painel existir. O painel é uma camada de conforto por cima dessa base, e quem nunca abrir o painel não carrega nada dele.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>O selo de acessibilidade da Prefeitura de São Paulo já foi concedido?<span class="seta" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Não. O pedido do Selo de Acessibilidade Digital foi protocolado junto à SMPED em 19 de dezembro de 2026, o recebimento foi confirmado em 22 de dezembro e o processo está na primeira análise, aguardando o Parecer Técnico. No site do Observatório o selo aparece marcado como em análise.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Por que o SecurityHeaders dá B se o site tem política de segurança de conteúdo?<span class="seta" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Porque o Observatório entrega a política de segurança de conteúdo e a política de referência por meta tags no HTML, e o SecurityHeaders só conta o que chega como cabeçalho na resposta do servidor. O Mozilla Observatory reconhece a entrega por meta tag e aprova os dois itens. A nota B fica publicada com essa explicação na página de selos.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>O que falta para o Open Data Certificate chegar ao nível Ouro?<span class="seta" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Documentação de direitos e de fontes legível por máquina, marcação de domínio público, backup fora do site declarado, identificadores persistentes para os dados, um fórum de discussão e a documentação dos problemas de qualidade. O questionário tem 43 perguntas e o placar público mostra o que falta em cada nível.</p></div>
+        </details>
+      </div>
+
+      <div class="autor">
+        <div class="selo-autor">
+          <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <path d="M18 10 h12 v56 h56 v12 H18 Z" fill="#FFFFFF"/>
+            <path d="M38 57 L52 48 L58 52 L72 22" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="72" cy="22" r="9" fill="#E08A1E"/>
+          </svg>
+        </div>
+        <div>
+          <p class="rotulo">SOBRE O AUTOR</p>
+          <h2>LBP Tecnologia</h2>
+          <p>
+            Consultoria de São Paulo que constrói plataformas de dados na AWS, painéis auditáveis e sistemas web
+            para empresas. O responsável técnico do Observatório de Taxas é Leandro Borges Pereira, fundador da
+            LBP. A tese da casa é <strong>prova, não promessa</strong>.
+          </p>
+          <p><a href="../../">Conheça a LBP Tecnologia</a> · <a href="https://www.linkedin.com/company/lbptech" target="_blank" rel="noopener">LinkedIn<span class="vh"> (abre em nova aba)</span></a></p>
+        </div>
+      </div>
+
+    </article>
+
+    <aside class="sumario" aria-label="Sumário do artigo">
+      <p class="rotulo">NESTE ARTIGO</p>
+      <ol>
+        <li><a href="#base">A base antes do painel</a></li>
+        <li><a href="#painel">O painel próprio</a></li>
+        <li><a href="#observatory">Mozilla Observatory</a></li>
+        <li><a href="#ssllabs">SSL Labs</a></li>
+        <li><a href="#securityheaders">SecurityHeaders</a></li>
+        <li><a href="#internetnl">Internet.nl</a></li>
+        <li><a href="#ases">ASES e eMAG</a></li>
+        <li><a href="#odi">Open Data Certificate</a></li>
+        <li><a href="#carimbo">Carimbo</a></li>
+        <li><a href="#conferir">Onde conferir</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ol>
+    </aside>
+
+  </div>
+
+  <section class="contato" aria-label="Contato">
+    <div class="wrap contato-grid">
+      <div>
+        <h2>Quer esse nível de auditoria no seu site?</h2>
+        <p>
+          A LBP Tecnologia atende empresas (PJ) que precisam de sistemas web e de dados com prova pública de qualidade.
+          Uma conversa de 30 minutos costuma bastar para dizermos se conseguimos ajudar.
+        </p>
+        <a class="btn btn-cheio" href="mailto:contato@lbptecnologia.com.br?subject=Contato%20via%20blog%20da%20LBP">Escrever para a LBP</a>
+      </div>
+      <div class="cartao-contato">
+        <p class="rotulo">E-MAIL</p>
+        <p class="linha"><a href="mailto:contato@lbptecnologia.com.br">contato@lbptecnologia.com.br</a></p>
+        <p class="rotulo">LINKEDIN</p>
+        <p class="linha"><a href="https://www.linkedin.com/company/lbptech" target="_blank" rel="noopener">linkedin.com/company/lbptech<span class="vh"> (abre em nova aba)</span></a></p>
+        <p class="rotulo">PRODUTO PÚBLICO</p>
+        <p class="linha"><a href="https://observatoriodetaxas.tec.br" target="_blank" rel="noopener">observatoriodetaxas.tec.br<span class="vh"> (abre em nova aba)</span></a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pe">
+      <span>© 2026 LBP Tecnologia · São Paulo, Brasil · <a href="../">Blog</a></span>
+      <span class="mono">conteúdo informativo · não é recomendação financeira · conferido em 23/12/2026</span>
+      <span class="legal">LEANDRO BORGES PEREIRA TECNOLOGIA DA INFORMAÇÃO LTDA · CNPJ 60.776.636/0001-51</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
